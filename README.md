@@ -1,135 +1,34 @@
-# 🎬 MovieBrowser
+# Movie Browser
 
-A single-page movie browsing application built with **React**, **Vite**, and **Tailwind CSS**, powered by **The Movie Database (TMDB) API**. Search for movies, browse what's popular right now, and view detailed information — cast, rating, genres, and overview — for any title.
+A simple movie browsing app I built with React, Vite, Tailwind, and the TMDB API.
 
-> Replace the screenshots in `docs/screenshots/` with your own and update the links below once you've run the app locally.
+You can search for movies, see what's popular, and click into a movie to see its details like the cast, rating, and overview.
 
-![Home page](docs/screenshots/home.png)
-![Movie details page](docs/screenshots/details.png)
+## What it does
 
-## Features
+- Browse popular movies on the home page
+- Search for any movie by name
+- Click a movie to see full details (poster, overview, genres, rating, cast, director)
+- Shows a loading spinner while fetching data
+- Shows an error message if something goes wrong (like a missing API key)
 
-- 🏠 **Home feed** — browse currently popular movies from TMDB
-- 🔎 **Search** — find any movie by title, with live results
-- 🎞️ **Movie details page** — dynamic routing (`/movie/:id`) showing poster, backdrop, overview, genres, rating, runtime, director, and top cast
-- ⏳ **Loading states** — spinners while data is being fetched
-- ⚠️ **Error handling** — friendly error messages with a "Try again" retry action (missing/invalid API key, network errors, no results, etc.)
-- 📱 **Responsive design** — works on mobile, tablet, and desktop
-- ⚡ Built with Vite for fast dev/build, React Router for client-side routing, and Tailwind CSS for styling
+## How to run it
 
-## Tech stack
+1. Clone this repo
+2. Run `npm install`
+3. Get a free API key from themoviedb.org (Settings > API)
+4. Create a `.env` file in the root and add API key.
+5. 5. Run `npm run dev`
+6. Open localhost:5173
 
-| Layer      | Technology                     |
-|------------|---------------------------------|
-| Framework  | React 19 + Vite                 |
-| Routing    | React Router 7                  |
-| Styling    | Tailwind CSS 4                  |
-| Data       | [TMDB API](https://www.themoviedb.org/documentation/api) |
-| Linting    | ESLint                          |
-| Deployment | Vercel / Netlify                |
+## Built with
 
-## Getting started
+- React
+- Vite
+- React Router
+- Tailwind CSS
+- TMDB API
 
-### 1. Clone the repository
+## Notes
 
-```bash
-git clone https://github.com/<your-username>/<your-repo>.git
-cd "Movie Data SPA"
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Get a TMDB API key
-
-1. Create a free account at [themoviedb.org](https://www.themoviedb.org/signup).
-2. Go to **Settings → API** and request an API key (choose "Developer").
-3. Copy the **"API Key (v3 auth)"** value.
-
-### 4. Configure environment variables
-
-Copy the example env file and paste in your key:
-
-```bash
-cp .env.example .env
-```
-
-Then edit `.env`:
-
-```
-VITE_TMDB_API_KEY=your_actual_api_key_here
-```
-
-`.env` is already git-ignored, so your key will never be committed.
-
-### 5. Run the dev server
-
-```bash
-npm run dev
-```
-
-The app will be available at `http://localhost:5173`.
-
-### 6. Build for production
-
-```bash
-npm run build
-npm run preview   # optional: preview the production build locally
-```
-
-## Project structure
-
-```
-src/
-├── assets/                  # Static images used in the UI
-├── Components/
-│   ├── Hero/                # Landing hero banner
-│   ├── Navbar/              # Top navigation + search bar
-│   └── common/              # Reusable UI: MovieCard, Loader, ErrorMessage, SearchBar
-├── pages/
-│   ├── Home.jsx             # Popular movies + search results
-│   └── MovieDetails.jsx     # Movie details page (dynamic route)
-├── services/
-│   └── tmdb.js               # TMDB API wrapper (fetch, error handling, image URLs)
-├── App.jsx                  # Route definitions
-├── main.jsx                 # App entry point (BrowserRouter)
-└── index.css                 # Tailwind + global styles
-```
-
-## Deployment
-
-### Deploy to Vercel
-
-1. Push this project to GitHub (see below).
-2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Vercel auto-detects the Vite framework preset. Set the **Root Directory** if your repo root isn't the project folder.
-4. Add an environment variable: `VITE_TMDB_API_KEY` → your TMDB key.
-5. Deploy. A `vercel.json` is already included to handle client-side routing (`/movie/123` refreshes correctly).
-
-### Deploy to Netlify
-
-1. Push this project to GitHub.
-2. Go to [app.netlify.com](https://app.netlify.com) → **Add new site → Import an existing project**.
-3. Build command: `npm run build` · Publish directory: `dist` (already configured in `netlify.toml`).
-4. Add an environment variable: `VITE_TMDB_API_KEY` → your TMDB key.
-5. Deploy.
-
-## Pushing to GitHub
-
-If this project isn't already a Git repository:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit: Movie Browser SPA"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-## License
-
-This project is for educational/portfolio purposes. Movie data and images are provided by [TMDB](https://www.themoviedb.org/) but this product is not endorsed or certified by TMDB.
+This was a learning project to practice API integration, routing, and deploying a React app.
